@@ -1,6 +1,6 @@
 # UAS Flight Planning (training edition)
 
-A browser-based planner for UAS operator training. Students plan a **mission**, a **geofence** and **rally points** on a map and download files that load directly into **Mission Planner**. No installation is needed, and everything runs in the browser.
+A browser-based planner for UAS operator training. Plan a **mission**, a **geofence** and **rally points** on a map and download files that load directly into **Mission Planner**. No installation is needed, and everything runs in the browser.
 
 ## Features
 
@@ -38,33 +38,5 @@ The fence format is the polygon/circle fence used by ArduPilot 4.0 and later. Fe
 3. Click **Load File** (or right-click the map → *File Load/Save*) and pick the matching file.
 4. Check the plan, then **Write** it to the vehicle or SITL.
 
-## Hosting on GitHub Pages
-
-1. Create a public repository, e.g. `uas-mission-planner`, and push the contents of this folder to the `main` branch (`index.html` must be at the repository root).
-2. In the repository, go to **Settings → Pages → Build and deployment**, set **Source** to *Deploy from a branch*, then select **Branch** `main` and folder `/ (root)`.
-3. After about a minute the planner is live at `https://<your-username>.github.io/uas-mission-planner/`.
-
-```bash
-git init -b main
-git add .
-git commit -m "UAS mission planner"
-git remote add origin https://github.com/<your-username>/uas-mission-planner.git
-git push -u origin main
-```
-
-## Customising
-
-- **Start location:** change `DEFAULT_VIEW` at the top of `js/app.js` to the training field.
-- **Altitude limit and defaults:** these are in `blankState()` in `js/app.js`: default altitude, cruise speed, `maxAlt` (120 m, EU open category), rally altitude and circle radius.
-- **Commands offered:** see `CMD` and `CMD_ORDER` in `js/formats.js`.
-
-## Files
-
-```
-index.html        page layout
-css/style.css     styles
-js/formats.js     Mission Planner file formats + geometry (no DOM, testable in Node)
-js/app.js         map and editor UI
-```
 
 Map data: Esri World Imagery, OpenStreetMap, OpenTopoMap. Map library: [Leaflet](https://leafletjs.com/) (loaded from cdnjs).
